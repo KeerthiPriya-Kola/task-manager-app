@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <i class="fas fa-tasks"></i>
+          <h1>Task Manager</h1>
+          <p>Organize your life, one task at a time</p>
+        </div>
+        
+        <div class="login-form">
+          <div class="input-group">
+            <label for="login-username">
+              <i class="fas fa-user"></i>
+              Username
+            </label>
+            <input id="login-username" type="text" placeholder="Enter your username" autocomplete="off" />
+          </div>
+          
+          <div class="input-group">
+            <label for="login-password">
+              <i class="fas fa-lock"></i>
+              Password
+            </label>
+            <input id="login-password" type="password" placeholder="Enter your password" />
+          </div>
+          
+          <button id="login-btn" class="btn-primary large">
+            <i class="fas fa-sign-in-alt"></i>
+            Login
+          </button>
+          
+          <div class="login-divider">
+            <span>New User?</span>
+          </div>
+          
+          <button id="show-register-btn" class="btn-secondary">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Register Card -->
+      <div id="register-card" class="login-card hidden">
+        <div class="login-header">
+          <i class="fas fa-user-plus"></i>
+          <h1>Create Account</h1>
+          <p>Join Task Manager today</p>
+        </div>
+        
+        <div class="login-form">
+          <div class="input-group">
+            <label for="register-username">
+              <i class="fas fa-user"></i>
+              New Username
+            </label>
+            <input id="register-username" type="text" placeholder="Choose a username" autocomplete="off" />
+          </div>
+          
+          <div class="input-group">
+            <label for="register-password">
+              <i class="fas fa-lock"></i>
+              Set Password
+            </label>
+            <input id="register-password" type="password" placeholder="Create a password" />
+          </div>
+          
+          <div class="input-group">
+            <label for="confirm-password">
+              <i class="fas fa-lock"></i>
+              Confirm Password
+            </label>
+            <input id="confirm-password" type="password" placeholder="Confirm your password" />
+          </div>
+          
+          <div class="form-actions">
+            <button id="back-to-login-btn" class="btn-secondary">
+              <i class="fas fa-arrow-left"></i>
+              Back
+            </button>
+            <button id="register-btn" class="btn-primary">
+              <i class="fas fa-check"></i>
+              Create Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App (Hidden until login) -->
+  <div id="app-container" class="app-container hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-tasks"></i>
+          <h2>Task Manager</h2>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3>Workspaces</h3>
+          <ul id="workspaces-list" class="workspaces-list">
+            <li class="nav-item active" data-workspace="all">
+              <i class="fas fa-inbox"></i>
+              <span>All Tasks</span>
+              <span class="task-count" id="all-tasks-count">0</span>
+            </li>
+            <li class="nav-item" data-workspace="today">
+              <i class="fas fa-calendar-day"></i>
+              <span>Today</span>
+              <span class="task-count" id="today-tasks-count">0</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="nav-section">
+          <h3>Your Workspaces</h3>
+          <ul id="custom-workspaces-list" class="workspaces-list">
+            <!-- Dynamic workspaces will be added here -->
+          </ul>
+        </div>
+        
+        <div class="workspace-creation">
+          <div class="input-group">
+            <input id="workspace-input" placeholder="New workspace..." autocomplete="off"/>
+            <button id="add-ws-btn" class="btn-icon">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-stats">
+          <div class="stat">
+            <span class="stat-number" id="total-tasks">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="completed-tasks">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="pending-tasks">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+        <div class="account-menu">
+          <div class="account-btn" id="account-btn">
+            <i class="fas fa-user-circle"></i>
+            <span id="username-display">User</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div id="account-dropdown" class="account-dropdown hidden">
+            <button class="dropdown-item" id="logout-btn">
+              <i class="fas fa-sign-out-alt"></i>
+              Log Out
+            </button>
+            <button class="dropdown-item danger" id="delete-account-btn">
+              <i class="fas fa-trash"></i>
+              Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="content-header">
+        <div class="header-left">
+          <h1 id="current-workspace-title">All Tasks</h1>
+          <p class="subtitle" id="current-workspace-subtitle">Manage your tasks efficiently</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-display">
+            <i class="fas fa-calendar"></i>
+            <span id="current-date">Loading...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Quick Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon completed">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stats-completed">0</span>
+            <span class="stat-label">Completed Today</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon pending">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stats-pending">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon reminders">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stats-reminders">0</span>
+            <span class="stat-label">Reminders</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task Input -->
+      <section class="task-input-section">
+        <div class="task-input-card">
+          <div class="input-group large">
+            <input id="task-input" placeholder="What needs to be done?..." autocomplete="off" />
+            <button id="add-btn" class="btn-primary">
+              <i class="fas fa-plus"></i>
+              Add Task
+            </button>
+          </div>
+          <div class="task-options">
+            <div class="option-group">
+              <label for="reminder-input">
+                <i class="fas fa-bell"></i>
+                Reminder
+              </label>
+              <div class="reminder-input-group">
+                <input id="reminder-input" type="datetime-local" />
+                <button class="reminder-calendar-btn" onclick="document.getElementById('reminder-input').showPicker()">
+                  <i class="fas fa-calendar"></i>
+                </button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label for="workspace-select">
+                <i class="fas fa-folder"></i>
+                Workspace
+              </label>
+              <select id="workspace-select">
+                <option value="">No workspace</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks List -->
+      <section class="tasks-section">
+        <div class="section-header">
+          <h3>Tasks</h3>
+          <div class="header-actions">
+            <div class="search-container">
+              <i class="fas fa-search"></i>
+              <input id="search-tasks" type="text" placeholder="Search tasks... (Ctrl+F)" />
+            </div>
+            <div class="view-actions">
+              <button class="view-btn active" data-view="all">
+                <i class="fas fa-list"></i>
+                All
+              </button>
+              <button class="view-btn" data-view="pending">
+                <i class="fas fa-clock"></i>
+                Pending
+              </button>
+              <button class="view-btn" data-view="completed">
+                <i class="fas fa-check"></i>
+                Completed
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tasks-container">
+          <ul id="tasks-list" class="tasks-list">
+            <!-- Tasks will be dynamically added here -->
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirm-dialog" class="confirm-dialog hidden">
+    <div class="confirm-content">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <p id="confirm-message">Are you sure you want to proceed?</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn-secondary">No</button>
+        <button id="confirm-ok" class="btn-primary">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
